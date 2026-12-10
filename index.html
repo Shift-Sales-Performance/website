@@ -1056,7 +1056,7 @@ footer .logo img{height:auto;width:min(300px,100%)}
     <h2>Who we share it with</h2>
     <p>We don't sell or rent your information. We use a small number of service providers to run our services, and they handle it only on our behalf:</p>
     <ul>
-      <li><b>Amazon Web Services</b> stores score report requests and sends our emails, from its Sydney region.</li>
+      <li><b>Amazon Web Services</b> runs our customer records system (CRM), where we keep score report requests, and sends our emails, from its Sydney region.</li>
       <li><b>GitHub</b> hosts this website, and may keep technical logs outside Australia, including in the United States.</li>
       <li>Our email and business software providers, to manage our correspondence.</li>
     </ul>
@@ -1363,9 +1363,9 @@ footer .logo img{height:auto;width:min(300px,100%)}
       $('#toFull').onclick=ev=>{ev.preventDefault();full.scrollIntoView({behavior:'smooth'})};
       full.scrollIntoView({behavior:'smooth'});};
   }
-  // Lead capture: switched off until the sign-up endpoint has been reviewed. To switch on, set this to
-  // 'https://app.shiftsalesperformance.com.au/api/public/score-leads'.
-  const LEAD_ENDPOINT=null;
+  // Lead capture: sends full-report requests to Shift CRM, which emails the report and alerts info@.
+  // Set to null to switch it off.
+  const LEAD_ENDPOINT='https://crm.shiftsalesperformance.com.au/api/public/score-leads';
   async function submitLead(lead){
     if(!LEAD_ENDPOINT) return false;
     try{const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'shift'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});
