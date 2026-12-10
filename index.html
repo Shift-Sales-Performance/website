@@ -1105,9 +1105,11 @@ footer .logo img{height:auto;width:min(300px,100%)}
           <select id="fTopic" name="topic"><option value="diag">A Pipeline Performance Review</option><option value="pb">SHIFT for my private business</option><option value="fs">SHIFT for my institutional business</option><option value="partner">Becoming a referral partner</option></select>
         </label>
         <label for="fMsg">What's happening in your pipeline?<textarea id="fMsg" name="message"></textarea></label>
+        <input type="text" id="fHp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <p id="fErr" style="color:var(--stall);font-size:14px" hidden></p>
         <button class="btn btn-primary" type="submit" style="justify-self:start">Email my enquiry</button>
       </form>
+      <div class="form-ok" id="formSent" tabindex="-1" hidden><b>Thanks, your enquiry has been sent.</b> We've emailed you a confirmation. A member of the SHIFT Sales Performance team will be in touch within 24 hours.</div>
       <div class="form-ok" id="formOk" hidden><b>Your email is ready to send.</b> Your email app has opened with your enquiry to info@shiftsalesperformance.com.au. Press send and we'll be in touch. If nothing opened, email us directly at <a href="mailto:info@shiftsalesperformance.com.au" style="color:inherit">info@shiftsalesperformance.com.au</a>.</div>
     </div>
   </div>
@@ -1417,6 +1419,9 @@ footer .logo img{height:auto;width:min(300px,100%)}
   } else renderQ();
 
   // ---------- Contact ----------
+  // Form service address (for example https://formspree.io/f/xxxxxxx). While null, the form opens the visitor's email app instead.
+  const FORM_ENDPOINT=null;
+  if(FORM_ENDPOINT) $('#contactForm button[type=submit]').textContent='Send my enquiry';
   document.addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t)$('#fTopic').value=t.dataset.topic});
   $('#contactForm').addEventListener('submit',e=>{e.preventDefault();
     const n=$('#fName').value.trim(), m=$('#fEmail').value.trim(), co=$('#fCo').value.trim(), sz=$('#fSize').value, mob=$('#fMobile').value.trim(), err=$('#fErr');
@@ -1431,6 +1436,15 @@ footer .logo img{height:auto;width:min(300px,100%)}
     err.hidden=true;
     const t=$('#fTopic'), topic=t.options[t.selectedIndex].text, c=$('#fCountry'), ctry=c.options[c.selectedIndex].text;
     const body='Name: '+n+'\nEmail: '+m+'\nCompany: '+co+'\nMobile: '+ctry+' '+mob+'\nSales team size: '+sz+'\nInterested in: '+topic+'\n\n'+$('#fMsg').value.trim();
+    const btn=e.target.querySelector('button[type=submit]');
+    if(FORM_ENDPOINT){
+      btn.disabled=true; btn.textContent='Sending…';
+      fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:n,email:m,company:co,mobile:ctry+' '+mob,team_size:sz,interested_in:topic,message:$('#fMsg').value.trim(),_subject:'Website enquiry: '+topic+' ('+co+')',_gotcha:$('#fHp').value})})
+      .then(r=>{if(!r.ok)throw 0; e.target.hidden=true; $('#formSent').hidden=false; $('#formSent').focus()})
+      .catch(()=>{btn.disabled=false; btn.textContent='Send my enquiry'; err.innerHTML='Sorry, that didn\'t send. Please try again, or email us at <a href="mailto:info@shiftsalesperformance.com.au" style="color:inherit">info@shiftsalesperformance.com.au</a>.'; err.hidden=false});
+      return;
+    }
     location.href='mailto:info@shiftsalesperformance.com.au?subject='+encodeURIComponent('Website enquiry: '+topic)+'&body='+encodeURIComponent(body);
     e.target.hidden=true; $('#formOk').hidden=false;});
 
