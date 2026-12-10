@@ -381,14 +381,15 @@ textarea{min-height:110px;resize:vertical}
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .offer .tier h3{font-size:22px}
 @media (max-width:820px){.offer{grid-template-columns:1fr}}
-.seg-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.seg-col{display:grid;gap:16px;align-content:start}
+.seg-cols{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,1fr);column-gap:28px;row-gap:16px}
+.seg-col{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:16px}
+.seg-col .tier{grid-template-rows:auto auto auto auto 1fr auto}
 .seg-col > header{background:var(--paper-2);border-radius:10px;padding:20px 22px;display:grid;gap:8px}
 .seg-col > header h3{font-size:24px}
 .seg-col > header p{font-size:15px;color:var(--ink-2)}
 .seg-col .tier{padding:22px}
 .seg-col .tier .price{font-size:36px}
-@media (max-width:900px){.seg-cols{grid-template-columns:1fr}}
+@media (max-width:900px){.seg-cols{grid-template-columns:1fr;grid-template-rows:none}.seg-col{grid-template-rows:auto;grid-row:auto}}
 .spread .toggle{margin-bottom:0;justify-self:start}
 .spread select{max-width:220px}
 .spread .result-row{grid-template-columns:1fr 1fr}
@@ -815,14 +816,14 @@ footer .logo img{height:auto;width:min(300px,100%)}
 <section aria-labelledby="spreadH">
   <div class="wrap spread">
     <div class="sec-head"><p class="eyebrow">Spread the cost</p><h2 id="spreadH">Pay less up front</h2>
-      <p class="lede">Taking the full package? You can move some or all of the up-front fees into your monthly payment. Slide to the right to pay less now and more each month.</p></div>
+      <p class="lede">Taking the full package? The Pipeline Performance Review is always paid up front. You can move some or all of the core program fee into your monthly payment. Slide to the right to pay less now and more each month.</p></div>
     <div class="calc-grid">
       <div class="inputs">
         <div class="field"><span style="font-weight:600;font-size:15px">Your business</span>
           <div class="toggle" role="group" aria-label="Your business"><button type="button" data-seg="pb" aria-pressed="false">Private</button><button type="button" data-seg="fs" aria-pressed="true">Institutional</button></div></div>
         <div class="field"><label for="sUsers">Platform users <output id="oUsers"></output></label><input type="range" id="sUsers" min="1" max="49" value="10"></div>
         <div class="field"><label for="sTerm">Term</label><select id="sTerm"><option value="12">12 months</option><option value="24" selected>24 months</option><option value="36">36 months</option></select></div>
-        <div class="field"><label for="sMove">Up-front fees moved to monthly <output id="oMove"></output></label><input type="range" id="sMove" min="0" max="100" step="5" value="0">
+        <div class="field"><label for="sMove">Core program moved to monthly <output id="oMove"></output></label><input type="range" id="sMove" min="0" max="100" step="5" value="0">
           <div class="split"><span>Pay more up front</span><span>Pay more monthly</span></div></div>
         <p style="font-size:14px;color:var(--ink-2)">Includes the Pipeline Performance Review, the core program, ongoing coaching and the SHIFT Platform at list price.</p>
       </div>
@@ -1244,8 +1245,8 @@ footer .logo img{height:auto;width:min(300px,100%)}
   let seg='fs';
   function spread(){
     const u=+$('#sUsers').value, term=+$('#sTerm').value, mv=+$('#sMove').value/100;
-    const upAll=P[seg].review+P[seg].program, coachMo=18000/12, platMo=u*perUser(u);
-    const up=upAll*(1-mv), month=platMo+coachMo+upAll*mv/term;
+    const prog=P[seg].program, coachMo=18000/12, platMo=u*perUser(u);
+    const up=P[seg].review+prog*(1-mv), month=platMo+coachMo+prog*mv/term;
     $('#oUsers').textContent=u; $('#oMove').textContent=Math.round(mv*100)+'%';
     $('#rMonth').textContent=money(month); $('#rUp').textContent=money(up); $('#rPer').textContent=money(month/u);
     $('#rTot').textContent=money(up+month*term); $('#rTerm').textContent=term;
