@@ -357,7 +357,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 form{display:grid;gap:16px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input[type=text],input[type=email],input[type=tel],select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%}
 textarea{min-height:110px;resize:vertical}
 .form-ok{background:var(--paper-2);border-left:4px solid var(--move);padding:16px 18px;border-radius:4px}
 @media (max-width:820px){.frow{grid-template-columns:1fr}}
@@ -388,12 +388,31 @@ textarea{min-height:110px;resize:vertical}
 .seg-col .tier{padding:22px}
 .seg-col .tier .price{font-size:36px}
 @media (max-width:900px){.seg-cols{grid-template-columns:1fr;grid-template-rows:none}.seg-col{grid-template-rows:auto;grid-row:auto}}
-.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
-.steps4 .tier{padding:22px;align-content:start}
-.steps4 .tier .price{font-size:30px}
-.steps4 .tier > p:not(.price):not(.area){font-size:15px;color:var(--ink-2)}
-@media (max-width:1000px){.steps4{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.steps4{grid-template-columns:1fr}}
+/* Pricing staircase: each step sits higher, like revenue climbing */
+.stair{--rise:72px;--line:var(--move);position:relative;display:grid;grid-template-columns:repeat(4,1fr) 96px;padding-top:64px;margin-top:8px}
+.st{position:relative;margin-top:calc((3 - var(--i)) * var(--rise));border-top:4px solid var(--line);padding:26px 22px 30px;display:grid;gap:12px;align-content:start;background:linear-gradient(to bottom,color-mix(in srgb,var(--line) 13%,transparent),color-mix(in srgb,var(--line) 2%,transparent) 90%)}
+.st:not(.s1)::before{content:"";position:absolute;left:-4px;top:-4px;width:4px;height:calc(var(--rise) + 8px);background:var(--line)}
+.st h3{font-size:21px}
+.st .price{font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-.03em}
+.st .price span{display:block;font-family:var(--f-body);font-weight:500;font-size:14.5px;color:var(--ink-2);letter-spacing:0;margin-top:4px}
+.st > p:not(.price):not(.area){font-size:15px;color:var(--ink-2)}
+.st .btn{justify-self:start;margin-top:4px}
+.coin{position:absolute;left:-17px;top:-19px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:800 15px/30px var(--f-body);text-align:center;box-shadow:0 0 0 4px var(--paper)}
+.grow{position:absolute;right:0;top:0;width:96px;height:68px;overflow:visible;color:var(--line)}
+.grow-lab{position:absolute;right:0;top:-6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--line)}
+.stair-today{position:absolute;left:22px;top:calc(64px + 3 * var(--rise) - 34px);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+@media (max-width:900px){
+  .stair{grid-template-columns:1fr;padding-top:0;margin-left:16px}
+  .st{margin-top:0;border-top:0;border-left:4px solid var(--line);padding:6px 0 30px 28px;background:none}
+  .st::before,.grow,.grow-lab,.stair-today{display:none}
+  .st .coin{left:-17px;top:0}
+}
+/* Calculator inputs */
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-weight:600}
+.money input{padding-left:28px}
+.field .hint{font-size:13.5px;color:var(--ink-2)}
+.result .cover{font-size:17px;font-weight:600;border-top:1px solid var(--band-rule);padding-top:16px}
 .phone{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px}
 .req{color:var(--stall)}
 .concept{font-size:12px;font-weight:600;letter-spacing:.04em;background:var(--accent);color:var(--on-accent);text-align:center;padding:7px 16px}
@@ -778,20 +797,22 @@ footer .logo img{height:auto;width:min(300px,100%)}
 
 <section>
   <div class="wrap">
-    <div class="steps4">
-      <div class="tier"><p class="area">Step 1</p><h3>A first conversation</h3><p class="price">Free</p><p>A 30-minute call. We learn about your team, your pipeline and your goals. You learn how SHIFT works. No cost and no obligation.</p></div>
-      <div class="tier"><p class="area">Step 2</p><h3>Pipeline Performance Review</h3><p class="price">By proposal</p><p>We look closely at your pipeline, your deals and how your team sells. You get a clear picture of where deals stall and why. We scope the review to the size of your business and quote it up front.</p></div>
-      <div class="tier feat"><span class="badge">Built for your team</span><p class="area">Step 3</p><h3>Your SHIFT program</h3><p class="price">By proposal</p><p>Based on the review, we propose a program built for your team. It can include coaching, ongoing support and facilitator accreditation. You get a written proposal with a fixed price before anything starts.</p></div>
-      <div class="tier"><p class="area">Every day</p><h3>The SHIFT Platform</h3><p class="price">From $95<span> per user, per month</span></p><p>The platform your team uses every day to run the SHIFT method. See the prices below.</p></div>
+    <p class="eyebrow">Four steps. Each one builds on the last.</p>
+    <div class="stair" role="list">
+      <svg class="grow" viewBox="0 0 96 68" aria-hidden="true"><path d="M0 66 L88 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M72 6 L90 7 L86 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="stair-today" aria-hidden="true">Your sales today</span>
+      <div class="st s1" role="listitem" style="--i:0"><span class="coin" aria-hidden="true">$</span><p class="area">Step 1</p><h3>A first conversation</h3><p class="price">Free</p><p>A 30-minute call. We learn about your team, your pipeline and your goals. You learn how SHIFT works. No cost and no obligation.</p><a class="btn btn-primary" id="bookCall" href="#contact" data-topic="diag">Book a 30-minute call</a></div>
+      <div class="st" role="listitem" style="--i:1"><span class="coin" aria-hidden="true">$</span><p class="area">Step 2</p><h3>Pipeline Performance Review</h3><p class="price">By proposal</p><p>We look closely at your pipeline, your deals and how your team sells. You see where deals stall and why. We size the review to your business and quote it up front.</p></div>
+      <div class="st" role="listitem" style="--i:2"><span class="coin" aria-hidden="true">$</span><p class="area">Step 3</p><h3>Your SHIFT program</h3><p class="price">By proposal</p><p>Based on the review, we build a program for your team. It can include coaching, ongoing support and facilitator accreditation. You get a fixed price in writing before anything starts.</p></div>
+      <div class="st" role="listitem" style="--i:3"><span class="coin" aria-hidden="true">$</span><p class="area">Step 4 · Keep the rhythm going</p><h3>The SHIFT Platform</h3><p class="price">$95 to $149<span>per user, per month. The bigger the team, the lower the price.</span></p><p>The platform your team uses every day to run the SHIFT method. <a href="#platH" class="more">See prices by team size</a></p></div>
     </div>
-    <div class="ctas" style="margin-top:28px"><a class="btn btn-primary" href="#contact" data-topic="diag">Book a first conversation</a></div>
   </div>
 </section>
 
 <section class="alt" aria-labelledby="platH">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">The SHIFT Platform</p><h2 id="platH">Keep the rhythm going after the program</h2>
-      <p class="lede">SHIFT Coach, team dashboards, 1:1 packs and the Salesforce connector, priced per salesperson. The bigger the team, the lower the price per user. Prices are in Australian dollars and exclude GST.</p></div>
+      <p class="lede">SHIFT Coach, team dashboards, 1:1 packs and the Salesforce connector, priced per salesperson. The bigger the team, the lower the price per user. For example, a team of 4 pays $149 per person, and a team of 30 pays $95. Prices are in Australian dollars and exclude GST.</p></div>
     <div class="plat">
       <table class="ptable"><thead><tr><th>Team size</th><th>Per user, per month</th><th>Example, per year</th></tr></thead><tbody>
         <tr><td>1 to 4 users</td><td>$149</td><td>1 user: $1,788</td></tr>
@@ -805,8 +826,9 @@ footer .logo img{height:auto;width:min(300px,100%)}
         <ul class="plist">
           <li><b>Managers view free:</b> one viewing login for every five users.</li>
           <li><b>12-month minimum,</b> billed annually.</li>
-          <li><b>Set-up included</b> for program clients. Platform only: $3,000 to $12,000 by team size.</li>
-          <li><b>Founding clients</b> get 25% off their first year. Discounts don't combine.</li>
+          <li><b>What set-up covers:</b> we load your team, your sales stages and your deals (or connect Salesforce), build your dashboards and train your managers.</li>
+          <li><b>With a SHIFT program:</b> set-up is included in the program price.</li>
+          <li><b>Platform on its own:</b> set-up is a one-off fee of $3,000 to $12,000, depending on team size. We quote it before you sign.</li>
         </ul>
       </div>
     </div>
@@ -815,22 +837,20 @@ footer .logo img{height:auto;width:min(300px,100%)}
 
 <section class="alt" aria-labelledby="roiH">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Is it worth it?</p><h2 id="roiH">What a small lift in progression is worth</h2>
-      <p class="lede">Put in your own numbers. The defaults match a team of four sellers from our sample review.</p></div>
+    <div class="sec-head"><p class="eyebrow">Is it worth it?</p><h2 id="roiH">What a small lift is worth to you</h2>
+      <p class="lede">Put in your own numbers. Start with the sales revenue in this year's budget. Then pick a lift. You'll see what it adds, and what the platform would cost for your team.</p></div>
     <div class="calc-grid">
       <div class="inputs">
-        <div class="field"><label for="cSell">Sellers <output id="oSell"></output></label><input type="range" id="cSell" min="1" max="100" value="4"></div>
-        <div class="field"><label for="cMeet">Discovery meetings per seller, per month <output id="oMeet"></output></label><input type="range" id="cMeet" min="2" max="40" value="13"></div>
-        <div class="field"><label for="cNow">Share that progress today <output id="oNow"></output></label><input type="range" id="cNow" min="5" max="60" step="0.5" value="25.5"></div>
-        <div class="field"><label for="cTgt">Target share <output id="oTgt"></output></label><input type="range" id="cTgt" min="5" max="70" step="0.5" value="30"></div>
-        <div class="field"><label for="cVal">First-year value of a new account <output id="oVal"></output></label><input type="range" id="cVal" min="5000" max="250000" step="5000" value="40000"></div>
-        <div class="field"><label for="cWin">Progressed opportunities that become business <output id="oWin"></output></label><input type="range" id="cWin" min="5" max="80" value="30"></div>
+        <div class="field"><label for="cRev">Budgeted sales revenue this year</label><div class="money"><span>$</span><input type="text" inputmode="numeric" id="cRev" value="2,000,000" autocomplete="off"></div></div>
+        <div class="field"><label for="cSell">Salespeople in your team</label><input type="number" id="cSell" min="1" max="999" value="4"></div>
+        <div class="field"><label for="cLift">Lift in sales <output id="oLift"></output></label><input type="range" id="cLift" min="1" max="20" step="1" value="5"><span class="hint" id="hLift"></span></div>
       </div>
       <div class="result" aria-live="polite">
-        <span class="eyebrow">Extra revenue a year, estimated</span>
+        <span class="eyebrow">Extra sales revenue a year, estimated</span>
         <div class="rev" id="rRev">$0</div>
-        <div class="result-row"><div><b id="rAcc">0</b><span>extra new accounts a year</span></div><div><b id="rOpp">0</b><span>extra progressed opportunities</span></div></div>
-        <small>An estimate from the figures you entered, not a promise of results. In a review we replace these assumptions with your CRM data and re-measure at 6 and 12 months.</small>
+        <div class="result-row"><div><b id="rPer">$0</b><span id="rPerL">revenue per salesperson</span></div><div><b id="rPlat">$0</b><span id="rPlatL">SHIFT Platform a year</span></div></div>
+        <p class="cover" id="rCover"></p>
+        <small>An estimate from the figures you entered, not a promise of results. Platform prices are in Australian dollars, exclude GST and exclude set-up. In a review we use your real CRM data and re-measure at 6 and 12 months.</small>
         <a class="btn btn-primary" href="#contact" data-topic="diag" style="justify-self:start">Book a Pipeline Performance Review</a>
       </div>
     </div>
@@ -842,7 +862,8 @@ footer .logo img{height:auto;width:min(300px,100%)}
     <div class="sec-head"><p class="eyebrow">Common questions</p><h2>Before you sign</h2></div>
     <div class="faq">
       <details open><summary>What does the Pipeline Performance Review include?</summary><p>We analyse your CRM data for progression rates, follow-up speed, deal ageing and stalled revenue, then present the findings and a one-page business case for your leadership team. The fee is credited against the program if you go ahead within 60 days.</p></details>
-      <details><summary>What happens after the 12-week program?</summary><p>Most clients continue with ongoing coaching, billed annually, and can move to the SHIFT Platform when it launches. There's no long-term lock-in.</p></details>
+      <details><summary>Why don't you list prices for the review and program?</summary><p>Because every team is different. We'd rather look at how your team sells than guess. You always get a fixed price in writing before anything starts.</p></details>
+      <details><summary>What happens after the program?</summary><p>Most clients keep going on the SHIFT Platform, so the new habits stick. It's billed annually, with a 12-month minimum. Ongoing coaching is also available, by proposal.</p></details>
       <details><summary>Do we keep the CRM set-up if we stop?</summary><p>Yes. The fields and dashboards stay in your CRM. The coaching, quarterly reviews, benchmarks and certification stop when your coaching ends.</p></details>
       <details><summary>Will my salespeople see this as surveillance?</summary><p>SHIFT is built for coaching, not inspection. We keep CRM fields to the minimum and managers use the data to help sellers move deals.</p></details>
     </div>
@@ -1204,11 +1225,32 @@ footer .logo img{height:auto;width:min(300px,100%)}
 
   // ---------- ROI ----------
   const fmt=n=>'$'+Math.round(n).toLocaleString('en-AU');
-  function roi(){const s=+$('#cSell').value,m=+$('#cMeet').value,a=+$('#cNow').value,t=+$('#cTgt').value,v=+$('#cVal').value,w=+$('#cWin').value;
-    $('#oSell').textContent=s;$('#oMeet').textContent=m;$('#oNow').textContent=a+'%';$('#oTgt').textContent=t+'%';$('#oVal').textContent=fmt(v);$('#oWin').textContent=w+'%';
-    const extraOpp=Math.max(0,s*m*12*(t-a)/100), acc=extraOpp*w/100;
-    $('#rOpp').textContent=Math.round(extraOpp);$('#rAcc').textContent=acc.toFixed(1);$('#rRev').textContent=fmt(acc*v);}
+  const tierPrice=n=>n<=4?149:n<=9?129:n<=19?119:n<=29?105:n<=49?95:null;
+  function roi(){const rev=+($('#cRev').value.replace(/[^0-9.]/g,''))||0, n=Math.max(1,Math.round(+$('#cSell').value||1)), l=+$('#cLift').value;
+    const extra=rev*l/100, per=rev/n, price=tierPrice(n);
+    $('#oLift').textContent=l+'%';
+    $('#hLift').textContent='A '+l+'% lift means for every $100 you sell now, you sell $'+(100+l)+'.';
+    $('#rRev').textContent=fmt(extra);
+    $('#rPer').textContent=fmt(per+extra/n);
+    $('#rPerL').textContent='revenue per salesperson, up from '+fmt(per);
+    if(price){const yr=price*n*12;
+      $('#rPlat').textContent=fmt(yr);
+      $('#rPlatL').textContent='SHIFT Platform a year, for '+n+(n===1?' user':' users')+' at $'+price+' each a month';
+      const x=extra/yr;
+      $('#rCover').textContent=x>=1?'The extra revenue would pay for the platform '+(x>=10?Math.round(x):x.toFixed(1))+' times over.':'At these numbers, the extra revenue would cover '+Math.round(x*100)+'% of the platform cost.';
+    } else {
+      $('#rPlat').textContent='Ask us';
+      $('#rPlatL').textContent='SHIFT Platform for 50 or more users is priced by volume';
+      $('#rCover').textContent='Talk to us about volume pricing for a team your size.';
+    }}
+  $('#cRev').addEventListener('blur',e=>{const v=+(e.target.value.replace(/[^0-9.]/g,''));e.target.value=v?Math.round(v).toLocaleString('en-AU'):''});
   $$('.inputs input').forEach(i=>i.addEventListener('input',roi)); roi();
+
+  // ---------- Book a call ----------
+  // Paste the calendar booking link (Calendly, Microsoft Bookings, Google appointment schedule) here.
+  // While it is empty, the button opens the contact form instead.
+  const BOOKING_URL='';
+  if(BOOKING_URL){const b=$('#bookCall');b.href=BOOKING_URL;b.target='_blank';b.rel='noopener';b.removeAttribute('data-topic');}
 
   // ---------- Quiz ----------
   const Q=[['Planning','Every sales meeting has a written purpose and the outcome we want from the buyer, agreed beforehand.'],
